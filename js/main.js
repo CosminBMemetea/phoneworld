@@ -12,6 +12,22 @@ function solidNav() {
 solidNav();
 window.addEventListener("scroll", solidNav, { passive: true });
 
+var toggle = document.querySelector(".nav-toggle");
+var menu = document.getElementById("site-menu");
+if (toggle && menu && nav) {
+  toggle.addEventListener("click", function () {
+    var open = !nav.classList.contains("is-open");
+    nav.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  menu.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
 document.querySelectorAll(".chip").forEach(function (btn) {
   btn.addEventListener("click", function () {
     var filter = btn.getAttribute("data-filter");
@@ -48,19 +64,12 @@ if (reduce) {
   document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
 }
 
-if (!reduce && desktop && !coarse) {
-  document.documentElement.classList.add("has-cursor");
-  armCursor();
-  armMagnet();
-  armTilt();
-}
-
 var motion = !reduce && window.gsap && window.ScrollTrigger;
 if (motion) document.documentElement.classList.add("is-motion");
 if (!motion || reduce) {
   document.documentElement.classList.add("is-simple");
   bindAnchors(null);
-  window.setTimeout(function () { document.documentElement.classList.add("is-ready"); }, 400);
+  window.setTimeout(function () { document.documentElement.classList.add("is-ready"); }, 280);
 } else {
   bootMotion();
 }
@@ -86,7 +95,7 @@ function bootMotion() {
   var scrim = document.querySelector(".scrim");
   var glass = document.querySelector(".glass");
   var sheen = document.querySelector(".glass-sheen");
-  var copy = document.querySelector(".cine-copy");
+  var copy = document.querySelector(".cine-copy-slot");
   var cue = document.querySelector(".cue");
   var dof = document.querySelector(".dof");
   var bloom = document.querySelector(".bloom");
@@ -102,18 +111,19 @@ function bootMotion() {
   if (sheen) gsap.set(sheen, { rotation: 18 });
   gsap.set(".rail span", { scaleX: 0, transformOrigin: "0% 50%" });
 
-  var end = desktop ? "+=340%" : "+=150%";
+  var end = desktop ? "+=210%" : "+=100%";
   var tl = gsap.timeline({
     scrollTrigger: {
       trigger: ".cine",
       start: "top top",
       end: end,
       pin: true,
-      scrub: desktop ? 0.65 : 0.45,
+      scrub: desktop ? 0.5 : 0.35,
       anticipatePin: 1,
       invalidateOnRefresh: true,
       onUpdate: function (self) {
         if (phoneCtl) phoneCtl.setProgress(self.progress);
+        else if (self.progress > 0.04) armPhone(tl);
         if (!phase) return;
         var label = "Vitrina";
         if (self.progress > 0.78) label = "În ecran";
@@ -127,26 +137,27 @@ function bootMotion() {
           if (self.progress > 0.44 && self.progress < 0.72) {
             macro = Math.min((self.progress - 0.44) / 0.08, (0.72 - self.progress) / 0.08, 1);
           }
-          dof.style.opacity = String(0.15 + macro * 0.7);
+          dof.style.opacity = String(macro * 0.85);
         }
       },
     },
   });
 
-  tl.to(copy, { autoAlpha: 0, y: -40, duration: 0.16, ease: "none" }, 0)
-    .to(cue, { autoAlpha: 0, duration: 0.1, ease: "none" }, 0)
-    .to(scrim, { autoAlpha: 0.15, duration: 0.34, ease: "none" }, 0.06)
-    .to(world, { scale: desktop ? 1.55 : 1.22, duration: 0.28, ease: "none" }, 0)
-    .to(far, { scale: 1.28, duration: 0.62, ease: "none" }, 0)
-    .to(dof, { autoAlpha: 1, duration: 0.4, ease: "none" }, 0.12)
-    .to(bloom, { scale: 1.35, autoAlpha: 1, duration: 0.5, ease: "none" }, 0.2)
-    .to(sheen, { xPercent: 240, autoAlpha: 0, duration: 0.32, ease: "none" }, 0.02)
-    .to(glass, { autoAlpha: 0, duration: 0.2, ease: "none" }, 0.28);
-  if (floatA) tl.to(floatA, { xPercent: 55, yPercent: 30, autoAlpha: 0, duration: 0.36, ease: "none" }, 0.08);
-  if (floatB) tl.to(floatB, { xPercent: -40, yPercent: -20, autoAlpha: 0, duration: 0.36, ease: "none" }, 0.08);
-  tl.fromTo(phase, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08, ease: "none" }, 0.14)
-    .to(phase, { autoAlpha: 0, duration: 0.1, ease: "none" }, 0.82)
-    .to(".rail span", { scaleX: 1, duration: 1, ease: "none" }, 0);
+  if (copy) tl.to(copy, { autoAlpha: 0, y: -28, duration: 0.18, ease: "none" }, 0.04);
+  if (cue) tl.to(cue, { autoAlpha: 0, duration: 0.1, ease: "none" }, 0);
+  if (scrim) tl.to(scrim, { autoAlpha: 0, duration: 0.3, ease: "none" }, 0.08);
+  if (world) tl.to(world, { scale: desktop ? 1.28 : 1.12, duration: 0.34, ease: "none" }, 0);
+  if (dof) tl.to(dof, { autoAlpha: 1, duration: 0.35, ease: "none" }, 0.16);
+  if (bloom) tl.to(bloom, { scale: 1.2, autoAlpha: 0.8, duration: 0.4, ease: "none" }, 0.2);
+  if (sheen) tl.to(sheen, { xPercent: 220, autoAlpha: 0, duration: 0.28, ease: "none" }, 0.02);
+  if (glass) tl.to(glass, { autoAlpha: 0, duration: 0.2, ease: "none" }, 0.26);
+  if (floatA) tl.to(floatA, { xPercent: 40, yPercent: 18, autoAlpha: 0, duration: 0.3, ease: "none" }, 0.08);
+  if (floatB) tl.to(floatB, { xPercent: -30, yPercent: -16, autoAlpha: 0, duration: 0.3, ease: "none" }, 0.08);
+  if (phase) {
+    tl.fromTo(phase, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08, ease: "none" }, 0.14)
+      .to(phase, { autoAlpha: 0, duration: 0.1, ease: "none" }, 0.84);
+  }
+  tl.to(".rail span", { scaleX: 1, duration: 1, ease: "none" }, 0);
 
   window.__seek = function (progress) {
     var st = tl.scrollTrigger;
@@ -157,88 +168,41 @@ function bootMotion() {
     if (phoneCtl) phoneCtl.setProgress(progress);
   };
 
-  if (desktop) {
-    var track = document.querySelector("#hrail");
-    if (track) {
-      gsap.to(track, {
-        x: function () { return -(track.scrollWidth - window.innerWidth + 64); },
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#produse",
-          start: "top 72px",
-          end: function () { return "+=" + Math.max(track.scrollWidth - window.innerWidth, 480); },
-          pin: true,
-          scrub: 0.75,
-          invalidateOnRefresh: true,
-          anticipatePin: 1,
-        },
-      });
-    }
-  }
+  schedulePhone(tl);
+  window.setTimeout(function () { document.documentElement.classList.add("is-ready"); }, 320);
+}
 
+function schedulePhone(tl) {
+  var start = function () { armPhone(tl); };
+  window.addEventListener("wheel", start, { once: true, passive: true });
+  window.addEventListener("touchstart", start, { once: true, passive: true });
+  if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: desktop ? 1400 : 2400 });
+  else window.setTimeout(start, desktop ? 900 : 1800);
+}
+
+function armPhone(tl) {
+  if (phoneCtl || armPhone.started || reduce) return;
+  var canvas = document.getElementById("phone-canvas");
+  if (!canvas) return;
+  var save = navigator.connection && navigator.connection.saveData;
+  if (save) return;
+  armPhone.started = true;
   import("./phone.js").then(function (mod) {
-    var canvas = document.getElementById("phone-canvas");
-    if (!canvas) return;
-    phoneCtl = mod.mountPhone(canvas);
+    try {
+      phoneCtl = mod.mountPhone(canvas);
+    } catch (err) {
+      return;
+    }
     document.documentElement.classList.add("has-webgl");
-    var st = tl.scrollTrigger;
+    var st = tl && tl.scrollTrigger;
     if (st) phoneCtl.setProgress(st.progress);
     if (desktop) {
       window.addEventListener("pointermove", function (event) {
+        if (!phoneCtl) return;
         phoneCtl.setPointer((event.clientX / window.innerWidth) * 2 - 1, (event.clientY / window.innerHeight) * 2 - 1);
       }, { passive: true });
     }
   }).catch(function () {});
-
-  window.setTimeout(function () { document.documentElement.classList.add("is-ready"); }, 700);
-}
-
-function armCursor() {
-  var ring = document.querySelector(".cursor");
-  var dot = document.querySelector(".cursor-dot");
-  if (!ring || !dot) return;
-  var x = 0;
-  var y = 0;
-  var cx = 0;
-  var cy = 0;
-  window.addEventListener("pointermove", function (event) {
-    x = event.clientX;
-    y = event.clientY;
-    dot.style.transform = "translate(" + x + "px," + y + "px)";
-    var hot = event.target.closest("a, button");
-    ring.classList.toggle("is-hot", !!hot);
-  }, { passive: true });
-  function loop() {
-    cx += (x - cx) * 0.18;
-    cy += (y - cy) * 0.18;
-    ring.style.transform = "translate(" + cx + "px," + cy + "px)";
-    requestAnimationFrame(loop);
-  }
-  loop();
-}
-
-function armMagnet() {
-  document.querySelectorAll(".btn, .chip").forEach(function (btn) {
-    btn.addEventListener("pointermove", function (event) {
-      var r = btn.getBoundingClientRect();
-      var dx = event.clientX - (r.left + r.width / 2);
-      var dy = event.clientY - (r.top + r.height / 2);
-      btn.style.transform = "translate(" + dx * 0.22 + "px," + dy * 0.28 + "px)";
-    });
-    btn.addEventListener("pointerleave", function () { btn.style.transform = ""; });
-  });
-}
-
-function armTilt() {
-  document.querySelectorAll(".pcard").forEach(function (card) {
-    card.addEventListener("pointermove", function (event) {
-      var r = card.getBoundingClientRect();
-      var px = (event.clientX - r.left) / r.width - 0.5;
-      var py = (event.clientY - r.top) / r.height - 0.5;
-      card.style.transform = "rotateY(" + px * 10 + "deg) rotateX(" + -py * 8 + "deg)";
-    });
-    card.addEventListener("pointerleave", function () { card.style.transform = ""; });
-  });
 }
 
 function countUp(el) {
@@ -264,7 +228,7 @@ function bindAnchors(lenis) {
       var target = document.querySelector(id);
       if (!target) return;
       event.preventDefault();
-      if (lenis) lenis.scrollTo(target, { offset: -64 });
+      if (lenis) lenis.scrollTo(target, { offset: -80 });
       else target.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });

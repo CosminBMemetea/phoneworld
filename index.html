@@ -6,7 +6,8 @@
   <title>MFI SmartZone Oradea — Telefoane, service GSM, buy-back și rate</title>
   <meta name="description" content="Magazin și service GSM în Oradea, Strada Transilvaniei 35. Telefoane iPhone și Samsung noi și second-hand, testate în magazin, cu factură și garanție. Buy-back, rate, livrare gratuită prin curier. 0725 822 522.">
   <link rel="canonical" href="https://mfismartzone.ro/">
-  <meta name="theme-color" content="#090909">
+  <meta name="theme-color" content="#f4f0e8">
+  <meta name="color-scheme" content="light">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ro_RO">
@@ -15,6 +16,7 @@
   <meta property="og:description" content="Telefoane noi și second-hand, service GSM, buy-back și rate. Strada Transilvaniei 35, Oradea.">
   <meta property="og:url" content="https://mfismartzone.ro/">
   <meta property="og:image" content="https://mfismartzone.ro/assets/img/og.jpg">
+  <meta property="og:image:alt" content="MFI SmartZone, magazin de telefoane în Oradea">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +27,6 @@
   <link rel="apple-touch-icon" href="assets/img/logo.png">
   <link rel="preload" href="fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/hero-shop.jpg" as="image">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/fx.css">
   <script type="application/ld+json">
@@ -78,7 +79,7 @@
 <body>
   <div class="loader" id="loader" role="status" aria-live="polite">
     <div class="loader-inner">
-      <img src="assets/img/logo.png" alt="">
+      <img src="assets/img/logo.png" alt="" width="1197" height="444">
       <div class="loader-bar" aria-hidden="true"><span></span></div>
       <p>SmartZone</p>
     </div>
@@ -90,9 +91,10 @@
   <header class="nav">
     <div class="nav-inner">
       <a class="logo" href="#top" aria-label="MFI SmartZone, începutul paginii">
-        <img src="assets/img/logo.png" alt="MFI SmartZone — Telefoane, accesorii, service" width="1198" height="664">
+        <img src="assets/img/logo.png" alt="MFI SmartZone — Telefoane, accesorii, service" width="1197" height="444">
       </a>
-      <nav class="nav-links" aria-label="Secțiuni">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><span></span><span class="sr">Meniu</span></button>
+      <nav class="nav-links" id="site-menu" aria-label="Secțiuni">
         <a href="#produse">Produse</a>
         <a href="#servicii">Servicii</a>
         <a href="#recenzii">Recenzii</a>
@@ -110,9 +112,9 @@
       <div class="scene">
         <div class="world">
           <div class="layer-far" aria-hidden="true"></div>
-          <img class="layer-photo" src="assets/img/hero-shop.jpg" alt="Samsung Galaxy pe tejgheaua din lemn a magazinului MFI SmartZone, cu rafturile luminate din spate" width="1200" height="1600" fetchpriority="high">
-          <img class="float float-a" src="assets/img/p-17pm-orange.jpg" alt="" width="900" height="1200">
-          <img class="float float-b" src="assets/img/p-17pro-blue.jpg" alt="" width="900" height="1200">
+          <picture><source srcset="assets/img/hero-shop.avif" type="image/avif"><source srcset="assets/img/hero-shop.webp" type="image/webp"><img class="layer-photo" src="assets/img/hero-shop.jpg" alt="Samsung Galaxy pe tejgheaua din lemn a magazinului MFI SmartZone, cu rafturile luminate din spate" width="1200" height="1600" fetchpriority="high" decoding="async"></picture>
+          <picture><source srcset="assets/img/p-17pm-orange.avif" type="image/avif"><source srcset="assets/img/p-17pm-orange.webp" type="image/webp"><img class="float float-a" src="assets/img/p-17pm-orange.jpg" alt="" width="900" height="1200" loading="lazy" decoding="async"></picture>
+          <picture><source srcset="assets/img/p-17pro-blue.avif" type="image/avif"><source srcset="assets/img/p-17pro-blue.webp" type="image/webp"><img class="float float-b" src="assets/img/p-17pro-blue.jpg" alt="" width="900" height="1200" loading="lazy" decoding="async"></picture>
         </div>
         <div class="scrim"></div>
         <div class="dof" aria-hidden="true"></div>
@@ -174,7 +176,7 @@
       <div class="wrap offer">
         <div class="offer-photo reveal">
           <span class="offer-flag">Oferta săptămânii</span>
-          <img src="assets/img/hero-shop.jpg" alt="Samsung Galaxy S25 Ultra, negru, pe tejghea în magazinul MFI SmartZone" width="1200" height="1600">
+          <picture><source srcset="assets/img/hero-shop.avif" type="image/avif"><source srcset="assets/img/hero-shop.webp" type="image/webp"><img src="assets/img/hero-shop.jpg" alt="Samsung Galaxy S25 Ultra, negru, pe tejghea în magazinul MFI SmartZone" width="1200" height="1600" loading="lazy" decoding="async"></picture>
         </div>
         <div class="reveal">
           <p class="kicker">În stoc acum</p>
@@ -198,7 +200,7 @@
       </div>
     </section>
 
-    <section class="sec" id="servicii" style="padding-top: 20px">
+    <section class="sec sec-tight" id="servicii">
       <div class="wrap">
         <div class="sec-head reveal">
           <p class="kicker">Servicii</p>
@@ -207,7 +209,7 @@
         </div>
         <div class="bento">
           <a class="tile tall reveal" href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20Am%20nevoie%20de%20o%20repara%C8%9Bie.%20M%C4%83%20pute%C8%9Bi%20ajuta%20cu%20un%20pre%C8%9B%3F" target="_blank" rel="noopener">
-            <img src="assets/img/promo-service.jpg" alt="Tehnician reparând o placă de telefon sub lampă" width="1400" height="788">
+            <picture><source srcset="assets/img/promo-service.avif" type="image/avif"><source srcset="assets/img/promo-service.webp" type="image/webp"><img src="assets/img/promo-service.jpg" alt="Tehnician reparând o placă de telefon sub lampă" width="1400" height="788" loading="lazy" decoding="async"></picture>
             <div>
               <h3>Service GSM</h3>
               <p>Ecran, baterie, hardware și software. Diagnostic în magazin, preț spus dinainte, garanție la reparație.</p>
@@ -215,7 +217,7 @@
             </div>
           </a>
           <a class="tile reveal" href="#contact">
-            <img src="assets/img/promo-rate.jpg" alt="Plată cu cardul, în lumină de seară" width="1400" height="788">
+            <picture><source srcset="assets/img/promo-rate.avif" type="image/avif"><source srcset="assets/img/promo-rate.webp" type="image/webp"><img src="assets/img/promo-rate.jpg" alt="Plată cu cardul, în lumină de seară" width="1400" height="788" loading="lazy" decoding="async"></picture>
             <div>
               <h3>Rate în magazin</h3>
               <p>Prin UniCredit, cu buletinul. Aprobare pe loc. Dobândă anuală fixă 30%, fără asigurare, 12–36 de luni. Calculul final se face în magazin.</p>
@@ -223,7 +225,7 @@
             </div>
           </a>
           <a class="tile reveal" href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20Vreau%20o%20evaluare%20de%20buy-back%20pentru%20telefonul%20meu." target="_blank" rel="noopener">
-            <img src="assets/img/promo-buyback.jpg" alt="Două telefoane flagship, auriu și titan" width="1400" height="788">
+            <picture><source srcset="assets/img/promo-buyback.avif" type="image/avif"><source srcset="assets/img/promo-buyback.webp" type="image/webp"><img src="assets/img/promo-buyback.jpg" alt="Două telefoane flagship, auriu și titan" width="1400" height="788" loading="lazy" decoding="async"></picture>
             <div>
               <h3>Buy-back</h3>
               <p>Telefonul vechi se evaluează pe loc, iar valoarea se scade din modelul nou. Transferul de date îl facem noi.</p>
@@ -231,7 +233,7 @@
             </div>
           </a>
           <a class="tile wide reveal" href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20Caut%20un%20accesoriu%20pentru%20telefon." target="_blank" rel="noopener">
-            <img src="assets/img/promo-accesorii.jpg" alt="Husă, căști și cablu pe marmură neagră" width="1400" height="788">
+            <picture><source srcset="assets/img/promo-accesorii.avif" type="image/avif"><source srcset="assets/img/promo-accesorii.webp" type="image/webp"><img src="assets/img/promo-accesorii.jpg" alt="Husă, căști și cablu pe marmură neagră" width="1400" height="788" loading="lazy" decoding="async"></picture>
             <div>
               <h3>Accesorii, prepay, plăți</h3>
               <p>Huse, folii montate pe loc, încărcătoare, reîncărcări prepay și plăți rapide prin Kaseria. Spune-ne modelul, îți spunem ce e pe stoc.</p>
@@ -266,7 +268,7 @@
         </div>
         <div class="grid hrail" id="hrail">
           <article class="pcard reveal" data-cat="iphone">
-            <div class="ph"><img src="assets/img/p-17pm-orange.jpg" alt="Cutia iPhone 17 Pro Max Cosmic Orange pe tejghea" width="900" height="1200" loading="lazy"></div>
+            <div class="ph"><picture><source srcset="assets/img/p-17pm-orange.avif" type="image/avif"><source srcset="assets/img/p-17pm-orange.webp" type="image/webp"><img src="assets/img/p-17pm-orange.jpg" alt="Cutia iPhone 17 Pro Max Cosmic Orange pe tejghea" width="900" height="1200" loading="lazy" decoding="async"></picture></div>
             <div class="body">
               <span class="badge">Nou · sigilat</span>
               <h3>iPhone 17 Pro Max Cosmic Orange</h3>
@@ -275,7 +277,7 @@
             </div>
           </article>
           <article class="pcard reveal" data-cat="samsung">
-            <div class="ph"><img src="assets/img/p-s26-violet.jpg" alt="Cutii Galaxy S26 Ultra pe tejgheaua magazinului" width="900" height="1200" loading="lazy"></div>
+            <div class="ph"><picture><source srcset="assets/img/p-s26-violet.avif" type="image/avif"><source srcset="assets/img/p-s26-violet.webp" type="image/webp"><img src="assets/img/p-s26-violet.jpg" alt="Cutii Galaxy S26 Ultra pe tejgheaua magazinului" width="900" height="1200" loading="lazy" decoding="async"></picture></div>
             <div class="body">
               <span class="badge">Nou · sigilat</span>
               <h3>Samsung Galaxy S26 Ultra Cobalt Violet</h3>
@@ -284,7 +286,7 @@
             </div>
           </article>
           <article class="pcard reveal" data-cat="iphone">
-            <div class="ph"><img src="assets/img/p-17pro-blue.jpg" alt="iPhone 17 Pro Deep Blue pe suport, în magazin" width="900" height="1200" loading="lazy"></div>
+            <div class="ph"><picture><source srcset="assets/img/p-17pro-blue.avif" type="image/avif"><source srcset="assets/img/p-17pro-blue.webp" type="image/webp"><img src="assets/img/p-17pro-blue.jpg" alt="iPhone 17 Pro Deep Blue pe suport, în magazin" width="900" height="1200" loading="lazy" decoding="async"></picture></div>
             <div class="body">
               <span class="badge used">Second-hand</span>
               <h3>iPhone 17 Pro Deep Blue</h3>
@@ -293,7 +295,7 @@
             </div>
           </article>
           <article class="pcard reveal" data-cat="samsung">
-            <div class="ph"><img src="assets/img/p-s26-white.jpg" alt="Samsung Galaxy S26 Ultra White" width="900" height="1200" loading="lazy"></div>
+            <div class="ph"><picture><source srcset="assets/img/p-s26-white.avif" type="image/avif"><source srcset="assets/img/p-s26-white.webp" type="image/webp"><img src="assets/img/p-s26-white.jpg" alt="Samsung Galaxy S26 Ultra White" width="900" height="1200" loading="lazy" decoding="async"></picture></div>
             <div class="body">
               <span class="badge">Nou</span>
               <h3>Samsung Galaxy S26 Ultra White</h3>
@@ -302,7 +304,7 @@
             </div>
           </article>
           <article class="pcard reveal" data-cat="iphone">
-            <div class="ph"><img src="assets/img/p-17-black.jpg" alt="iPhone 17 negru pe tejghea, în magazin" width="900" height="1200" loading="lazy"></div>
+            <div class="ph"><picture><source srcset="assets/img/p-17-black.avif" type="image/avif"><source srcset="assets/img/p-17-black.webp" type="image/webp"><img src="assets/img/p-17-black.jpg" alt="iPhone 17 negru pe tejghea, în magazin" width="900" height="1200" loading="lazy" decoding="async"></picture></div>
             <div class="body">
               <span class="badge used">Second-hand</span>
               <h3>iPhone 17 Black</h3>
@@ -311,7 +313,7 @@
             </div>
           </article>
           <article class="pcard reveal" data-cat="iphone">
-            <div class="ph"><img src="assets/img/p-16pm-desert.jpg" alt="iPhone 16 Pro Max Desert Titanium lângă cutie, în magazin" width="900" height="1200" loading="lazy"></div>
+            <div class="ph"><picture><source srcset="assets/img/p-16pm-desert.avif" type="image/avif"><source srcset="assets/img/p-16pm-desert.webp" type="image/webp"><img src="assets/img/p-16pm-desert.jpg" alt="iPhone 16 Pro Max Desert Titanium lângă cutie, în magazin" width="900" height="1200" loading="lazy" decoding="async"></picture></div>
             <div class="body">
               <span class="badge used">Second-hand</span>
               <h3>iPhone 16 Pro Max Desert Titanium</h3>
@@ -320,7 +322,7 @@
             </div>
           </article>
           <article class="pcard reveal" data-cat="samsung">
-            <div class="ph"><img src="assets/img/p-s25-blue.jpg" alt="Samsung Galaxy S25 Blue" width="900" height="1200" loading="lazy"></div>
+            <div class="ph"><picture><source srcset="assets/img/p-s25-blue.avif" type="image/avif"><source srcset="assets/img/p-s25-blue.webp" type="image/webp"><img src="assets/img/p-s25-blue.jpg" alt="Samsung Galaxy S25 Blue" width="900" height="1200" loading="lazy" decoding="async"></picture></div>
             <div class="body">
               <span class="badge used">Second-hand</span>
               <h3>Samsung Galaxy S25 Blue</h3>
@@ -329,7 +331,7 @@
             </div>
           </article>
           <article class="pcard reveal" data-cat="iphone">
-            <div class="ph"><img src="assets/img/p-14pro-white.jpg" alt="iPhone 14 Pro White" width="900" height="1200" loading="lazy"></div>
+            <div class="ph"><picture><source srcset="assets/img/p-14pro-white.avif" type="image/avif"><source srcset="assets/img/p-14pro-white.webp" type="image/webp"><img src="assets/img/p-14pro-white.jpg" alt="iPhone 14 Pro White" width="900" height="1200" loading="lazy" decoding="async"></picture></div>
             <div class="body">
               <span class="badge used">Second-hand</span>
               <h3>iPhone 14 Pro White</h3>
@@ -341,7 +343,7 @@
       </div>
     </section>
 
-    <section class="sec" id="de-ce" style="padding-top: 24px">
+    <section class="sec sec-tight" id="de-ce">
       <div class="wrap">
         <div class="sec-head reveal">
           <p class="kicker">De ce aici</p>
@@ -369,7 +371,7 @@
             <p>Livrare gratuită prin curier, în toată țara, după plata prin transfer pe factura emisă. Plata ramburs la curier nu este acceptată.</p>
           </article>
         </div>
-        <div class="steps" style="margin-top: 28px">
+        <div class="steps">
           <article class="step reveal">
             <b>01</b>
             <h3>Alegi</h3>
@@ -420,7 +422,7 @@
           <div class="score"><span data-count="5">5,0</span></div>
           <div>
             <div class="stars" aria-label="5 din 5 stele">★★★★★</div>
-            <p class="lede" style="margin: 6px 0 0">Notă afișată pe Google pentru MFI SmartZone, Strada Transilvaniei 35. Citatele de mai jos sunt recenzii publice, preluate integral.</p>
+            <p class="lede">Notă afișată pe Google pentru MFI SmartZone, Strada Transilvaniei 35. Citatele de mai jos sunt recenzii publice, preluate integral.</p>
           </div>
           <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=MFI+SmartZone+Strada+Transilvaniei+35+Oradea" target="_blank" rel="noopener">Vezi pe Google</a>
         </div>
@@ -504,7 +506,7 @@
                 <dd><a href="mailto:mfismartzone@gmail.com">mfismartzone@gmail.com</a></dd>
               </div>
             </dl>
-            <h3 style="margin-top: 28px">Program</h3>
+            <h3 class="hours-title">Program</h3>
             <table class="hours">
               <tbody>
                 <tr><td>Luni – vineri</td><td>10:00 – 18:00</td></tr>
@@ -518,7 +520,7 @@
               <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=MFI+SmartZone+Strada+Transilvaniei+35+Oradea" target="_blank" rel="noopener">Indicații</a>
             </div>
           </div>
-          <div class="map reveal">
+          <div class="map reveal" data-lenis-prevent>
             <iframe title="Harta MFI SmartZone, Strada Transilvaniei 35, Oradea" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=21.908%2C47.0755%2C21.934%2C47.0855&amp;layer=mapnik&amp;marker=47.080469%2C21.921174"></iframe>
           </div>
         </div>

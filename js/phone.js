@@ -23,41 +23,40 @@ function roundedRect(w, h, r) {
 }
 function screenTexture() {
   const c = document.createElement("canvas");
-  c.width = 640;
-  c.height = 1280;
+  c.width = 780;
+  c.height = 1680;
   const g = c.getContext("2d");
-  const bg = g.createLinearGradient(0, 0, 640, 1280);
-  bg.addColorStop(0, "#7ee7f0");
-  bg.addColorStop(0.35, "#1f6f86");
-  bg.addColorStop(0.7, "#f3d7a1");
-  bg.addColorStop(1, "#f7f1e6");
+  const bg = g.createLinearGradient(0, 0, 520, 1680);
+  bg.addColorStop(0, "#f7f1e6");
+  bg.addColorStop(0.28, "#8fd0dc");
+  bg.addColorStop(0.55, "#1c6674");
+  bg.addColorStop(1, "#102028");
   g.fillStyle = bg;
-  g.fillRect(0, 0, 640, 1280);
-  g.fillStyle = "rgba(255,255,255,0.18)";
+  g.fillRect(0, 0, 780, 1680);
+  g.fillStyle = "rgba(255,255,255,0.28)";
   g.beginPath();
-  g.ellipse(180, 220, 220, 90, -0.4, 0, Math.PI * 2);
+  g.ellipse(180, 280, 260, 110, -0.5, 0, Math.PI * 2);
   g.fill();
-  g.fillStyle = "#102028";
-  g.beginPath();
-  g.arc(320, 78, 16, 0, Math.PI * 2);
-  g.fill();
-  g.fillStyle = "#f7f3ea";
+  g.fillStyle = "rgba(16,32,40,0.88)";
+  g.font = "600 28px sans-serif";
+  g.fillText("9:41", 56, 96);
   g.font = "600 22px sans-serif";
-  g.fillText("9:41", 48, 86);
-  g.font = "600 20px sans-serif";
-  g.fillText("MFI SMARTZONE", 48, 280);
-  g.font = "400 92px serif";
-  g.fillText("Galaxy", 48, 400);
-  g.fillText("S25 Ultra", 48, 500);
+  g.fillStyle = "rgba(16,32,40,0.7)";
+  g.fillText("MFI SMARTZONE", 56, 360);
   g.fillStyle = "#102028";
-  roundRect(g, 48, 560, 280, 88, 28);
+  g.font = "400 108px serif";
+  g.fillText("Galaxy", 52, 500);
+  g.fillText("S25 Ultra", 52, 620);
+  g.fillStyle = "#102028";
+  roundRect(g, 56, 680, 340, 108, 36);
   g.fill();
   g.fillStyle = "#d6ef3a";
-  g.font = "600 42px sans-serif";
-  g.fillText("3.600 lei", 72, 616);
-  g.fillStyle = "rgba(16,32,40,0.75)";
-  g.font = "500 22px sans-serif";
-  g.fillText("256GB  ·  baterie 100%  ·  33 cicluri", 48, 710);
+  g.font = "600 48px sans-serif";
+  g.fillText("3.600 lei", 84, 750);
+  g.fillStyle = "rgba(247,243,234,0.88)";
+  g.font = "500 26px sans-serif";
+  g.fillText("256GB   ·   baterie 100%", 56, 860);
+  g.fillText("33 cicluri   ·   Black", 56, 900);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;
@@ -77,18 +76,18 @@ function studioEnv(renderer) {
   c.width = 1024;
   c.height = 512;
   const g = c.getContext("2d");
-  g.fillStyle = "#07080c";
+  const sky = g.createLinearGradient(0, 0, 0, 512);
+  sky.addColorStop(0, "#f6f1e8");
+  sky.addColorStop(0.42, "#d5e7ea");
+  sky.addColorStop(0.72, "#c4a574");
+  sky.addColorStop(1, "#8d6a45");
+  g.fillStyle = sky;
   g.fillRect(0, 0, 1024, 512);
-  g.fillStyle = "#f4efe4";
-  g.fillRect(360, 0, 140, 120);
-  g.fillStyle = "#9af6ff";
-  g.fillRect(0, 150, 1024, 28);
-  g.fillStyle = "#d6ff3e";
-  g.globalAlpha = 0.9;
-  g.fillRect(0, 360, 1024, 16);
-  g.globalAlpha = 0.35;
-  g.fillStyle = "#ffffff";
-  g.fillRect(0, 430, 1024, 82);
+  g.fillStyle = "rgba(126, 231, 240, 0.85)";
+  g.fillRect(0, 188, 1024, 18);
+  g.fillStyle = "rgba(255,255,255,0.55)";
+  g.fillRect(80, 40, 220, 70);
+  g.fillRect(620, 20, 160, 90);
   const tex = new THREE.CanvasTexture(c);
   tex.mapping = THREE.EquirectangularReflectionMapping;
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -117,34 +116,34 @@ export function mountPhone(canvas) {
   const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 30);
   scene.environment = studioEnv(renderer);
 
-  scene.add(new THREE.AmbientLight(0x9aa4b8, 0.35));
-  const key = new THREE.DirectionalLight(0xfff6ea, 2.4);
-  key.position.set(-2.2, 3.2, 4);
+  scene.add(new THREE.AmbientLight(0xfff4e8, 0.55));
+  const key = new THREE.DirectionalLight(0xfff6ea, 2.6);
+  key.position.set(-2.4, 3.4, 4.2);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0x9af6ff, 1.8);
-  rim.position.set(3.2, 0.4, -1.2);
+  const rim = new THREE.DirectionalLight(0xb7f4ff, 1.35);
+  rim.position.set(3.4, 1.2, -1.4);
   scene.add(rim);
-  const lime = new THREE.PointLight(0xd6ff3e, 6, 8);
-  lime.position.set(-1.2, -1.4, 1.6);
-  scene.add(lime);
+  const fill = new THREE.PointLight(0xffe7c2, 4, 9);
+  fill.position.set(-1.4, -0.4, 2.2);
+  scene.add(fill);
 
   const titanium = new THREE.MeshPhysicalMaterial({
-    color: 0xd5dde6,
+    color: 0x2c323a,
     metalness: 1,
-    roughness: 0.22,
-    clearcoat: 0.35,
-    clearcoatRoughness: 0.25,
-    envMapIntensity: 1.2,
+    roughness: 0.32,
+    clearcoat: 0.55,
+    clearcoatRoughness: 0.18,
+    envMapIntensity: 1.05,
   });
   const glassBackMat = new THREE.MeshPhysicalMaterial({
-    color: 0x9eb4c6,
-    metalness: 0.25,
-    roughness: narrow ? 0.28 : 0.16,
+    color: 0x161a20,
+    metalness: 0.45,
+    roughness: narrow ? 0.28 : 0.18,
     clearcoat: 1,
-    clearcoatRoughness: 0.06,
-    envMapIntensity: 1.6,
-    sheen: 0.4,
-    sheenColor: new THREE.Color(0x7ee7f0),
+    clearcoatRoughness: 0.08,
+    envMapIntensity: 0.72,
+    sheen: 0.25,
+    sheenColor: new THREE.Color(0xd7e4ea),
   });
   const frameGeo = new THREE.ExtrudeGeometry(roundedRect(0.78, 1.64, 0.18), {
     depth: 0.07,
@@ -169,12 +168,12 @@ export function mountPhone(canvas) {
 
   const screenMap = screenTexture();
   const screen = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.68, 1.46),
+    new THREE.PlaneGeometry(0.7, 1.5),
     new THREE.MeshBasicMaterial({ map: screenMap, toneMapped: false })
   );
   screen.position.z = 0.05;
   const cover = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.68, 1.46),
+    new THREE.PlaneGeometry(0.7, 1.5),
     new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
       metalness: 0,
@@ -211,12 +210,12 @@ export function mountPhone(canvas) {
     const glass = new THREE.Mesh(
       new THREE.SphereGeometry(spot[2] * 0.82, 24, 16),
       new THREE.MeshPhysicalMaterial({
-        color: 0x163044,
-        metalness: 0.05,
-        roughness: 0.03,
+        color: 0x071018,
+        metalness: 0.15,
+        roughness: 0.04,
         clearcoat: 1,
         clearcoatRoughness: 0.02,
-        envMapIntensity: 2.2,
+        envMapIntensity: 1.5,
       })
     );
     glass.scale.z = 0.28;
@@ -275,7 +274,7 @@ export function mountPhone(canvas) {
   function frame() {
     if (!alive) return;
     requestAnimationFrame(frame);
-    if (!visible) return;
+    if (!visible || document.hidden) return;
     state.tx += (state.px - state.tx) * 0.07;
     state.ty += (state.py - state.ty) * 0.07;
     const p = state.progress;
@@ -286,9 +285,9 @@ export function mountPhone(canvas) {
     const macro = macroIn * (1 - macroOut);
     const toFront = smooth(clamp((p - 0.68) / 0.14, 0, 1));
     const into = smooth(clamp((p - 0.8) / 0.2, 0, 1));
-    phone.position.x = (narrow ? 0 : 0.72) * (1 - center);
-    phone.position.y = narrow ? 0.42 * (1 - toBack) : 0;
-    phone.scale.setScalar(narrow ? 0.78 : 1);
+    phone.position.x = narrow ? 0 : 1.45 * (1 - center);
+    phone.position.y = narrow ? 0.78 * (1 - toBack) + 0.08 : 0.02;
+    phone.scale.setScalar(narrow ? 0.58 : 0.92);
     let yaw = (narrow ? 0.28 : 0.5) * (1 - toBack) + Math.PI * toBack;
     yaw = yaw * (1 - toFront) + Math.PI * 2 * toFront;
     phone.rotation.y = yaw + state.tx * 0.12 * (1 - Math.max(macro, into));
@@ -296,7 +295,7 @@ export function mountPhone(canvas) {
     phone.rotation.y += Math.sin(performance.now() * 0.0005) * 0.02 * (1 - macro);
     phone.updateMatrixWorld();
     lensWorld.copy(lensAnchor).applyMatrix4(phone.matrixWorld);
-    const zWide = narrow ? 5.8 : 4.25;
+    const zWide = narrow ? 6.6 : 4.35;
     const zScreen = narrow ? 2.35 : 1.62;
     camA.set(phone.position.x * 0.15 + state.tx * 0.05, 0.04 + state.ty * 0.03, zWide + (zScreen - zWide) * into);
     camB.copy(lensWorld).add(new THREE.Vector3(0.02, 0.02, narrow ? 1.05 : 0.78));
