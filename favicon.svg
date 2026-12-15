@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#d6ef3a"/>
-  <text x="16" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#17200a">MFI</text>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e8c8"/><stop offset="1" stop-color="#b69260"/></linearGradient></defs>
+  <rect width="32" height="32" rx="8" fill="#0b0a09"/>
+  <rect x=".5" y=".5" width="31" height="31" rx="7.5" fill="none" stroke="url(#g)" stroke-opacity=".6"/>
+  <text x="16" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#c4ec3c">MFI</text>
 </svg>
