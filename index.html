@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="ro" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>MFI SmartZone Oradea — Telefoane, service GSM, buy-back și rate</title>
   <meta name="description" content="Magazin și service GSM în Oradea, Strada Transilvaniei 35. Telefoane iPhone și Samsung noi și second-hand, testate în magazin, cu factură și garanție. Buy-back, rate, livrare gratuită prin curier. 0725 822 522.">
   <link rel="canonical" href="https://mfismartzone.ro/">
-  <meta name="theme-color" content="#f4f0e8">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0b0a09">
+  <meta name="color-scheme" content="dark">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ro_RO">
@@ -25,10 +25,18 @@
   <meta name="twitter:image" content="https://mfismartzone.ro/assets/img/og.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/logo.png">
-  <link rel="preload" href="fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="js/vendor/three.module.js">
+  <script>
+    (function (d) {
+      d.className = "js";
+      if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("is-reduced");
+      setTimeout(function () { d.classList.add("is-in"); }, 3200);
+    })(document.documentElement);
+  </script>
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/fx.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -77,336 +85,370 @@
   </script>
 </head>
 <body>
-  <div class="loader" id="loader" role="status" aria-live="polite">
-    <div class="loader-inner">
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-half intro-top"></div>
+    <div class="intro-half intro-bot"></div>
+    <div class="intro-mark">
       <img src="assets/img/logo.png" alt="" width="1197" height="444">
-      <div class="loader-bar" aria-hidden="true"><span></span></div>
-      <p>SmartZone</p>
+      <span class="intro-line"></span>
+      <span class="intro-sub">Oradea · Strada Transilvaniei 35</span>
     </div>
   </div>
   <div class="grain" aria-hidden="true"></div>
-  <div class="cursor" aria-hidden="true"></div>
-  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="glowcursor" aria-hidden="true"></div>
   <a class="skip" href="#continut">Sari la conținut</a>
+
   <header class="nav">
     <div class="nav-inner">
       <a class="logo" href="#top" aria-label="MFI SmartZone, începutul paginii">
         <img src="assets/img/logo.png" alt="MFI SmartZone — Telefoane, accesorii, service" width="1197" height="444">
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><span></span><span class="sr">Meniu</span></button>
       <nav class="nav-links" id="site-menu" aria-label="Secțiuni">
-        <a href="#produse">Produse</a>
-        <a href="#servicii">Servicii</a>
-        <a href="#recenzii">Recenzii</a>
-        <a href="#contact">Contact</a>
+        <a href="#produse"><span>Vitrina</span></a>
+        <a href="#servicii"><span>Servicii</span></a>
+        <a href="#recenzii"><span>Recenzii</span></a>
+        <a href="#intrebari"><span>Întrebări</span></a>
+        <a href="#contact"><span>Contact</span></a>
+        <div class="menu-foot">
+          <a href="tel:+40725822522">0725 822 522</a>
+          <span>Strada Transilvaniei 35, Oradea</span>
+        </div>
       </nav>
       <div class="nav-cta">
-        <a class="nav-phone" href="tel:+40725822522">0725 822 522</a>
-        <a class="btn btn-lime" href="https://wa.me/40725822522" target="_blank" rel="noopener">WhatsApp</a>
+        <span class="status-pill"><i class="live" aria-hidden="true"></i><span data-status>Luni–vineri 10:00–18:00</span></span>
+        <a class="btn btn-gold btn-sm" href="https://wa.me/40725822522" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><span class="bars" aria-hidden="true"></span><span class="sr">Meniu</span></button>
       </div>
     </div>
   </header>
 
   <main id="continut">
-    <section class="cine" id="top" aria-label="Intrare în magazin">
-      <div class="scene">
-        <div class="world">
-          <div class="layer-far" aria-hidden="true"></div>
-          <picture><source srcset="assets/img/hero-shop.avif" type="image/avif"><source srcset="assets/img/hero-shop.webp" type="image/webp"><img class="layer-photo" src="assets/img/hero-shop.jpg" alt="Samsung Galaxy pe tejgheaua din lemn a magazinului MFI SmartZone, cu rafturile luminate din spate" width="1200" height="1600" fetchpriority="high" decoding="async"></picture>
-          <picture><source srcset="assets/img/p-17pm-orange.avif" type="image/avif"><source srcset="assets/img/p-17pm-orange.webp" type="image/webp"><img class="float float-a" src="assets/img/p-17pm-orange.jpg" alt="" width="900" height="1200" loading="lazy" decoding="async"></picture>
-          <picture><source srcset="assets/img/p-17pro-blue.avif" type="image/avif"><source srcset="assets/img/p-17pro-blue.webp" type="image/webp"><img class="float float-b" src="assets/img/p-17pro-blue.jpg" alt="" width="900" height="1200" loading="lazy" decoding="async"></picture>
-        </div>
-        <div class="scrim"></div>
-        <div class="dof" aria-hidden="true"></div>
-        <div class="bloom" aria-hidden="true"></div>
-        <canvas class="phone-canvas" id="phone-canvas" aria-hidden="true"></canvas>
-        <div class="glass" aria-hidden="true">
-          <div class="glass-sheen"></div>
-          <div class="vlabel">Vitrina · Strada Transilvaniei 35</div>
-        </div>
-        <div class="device" aria-hidden="true">
-          <div class="device-scale">
-          <div class="device-rotor">
-            <div class="device-face device-back"></div>
-            <div class="device-face device-front">
-              <div class="device-screen">
-                <p class="sk">În vitrină</p>
-                <h2>Galaxy S25 Ultra</h2>
-                <p class="sprice">3.600 lei</p>
-                <p class="smeta">256GB · baterie 100% · 33 cicluri</p>
-              </div>
-            </div>
-          </div>
-          </div>
-        </div>
-        <div class="cine-copy-slot">
-        <div class="cine-copy">
-          <p class="eyebrow">Oradea · magazin &amp; service GSM</p>
-          <h1 class="split"><span class="ln"><span class="w">Calitate</span> <span class="w">premium,</span></span><span class="ln"><em><span class="w">fără</span> <span class="w">compromisuri.</span></em></span></h1>
-          <p class="lede">Telefoane noi și second-hand, testate în magazin, cu factură și garanție. Vii pe Strada Transilvaniei 35 sau îți trimitem coletul în toată țara.</p>
-          <div class="hero-meta">
-            <span><i class="dot" aria-hidden="true"></i> <span data-status>Luni–vineri 10:00–18:00</span></span>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=MFI+SmartZone+Strada+Transilvaniei+35+Oradea" target="_blank" rel="noopener">5,0 stele pe Google</a>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-lime" href="#produse">Vezi telefoanele</a>
+    <section class="hero" id="top" aria-label="MFI SmartZone, magazin de telefoane în Oradea">
+      <div class="hero-stage">
+        <div class="hero-light" aria-hidden="true"></div>
+        <div class="hero-grid" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="hero-word" aria-hidden="true">SmartZone</p>
+        <figure class="hero-poster" aria-hidden="true">
+          <picture><source srcset="assets/img/hero-shop.avif" type="image/avif"><source srcset="assets/img/hero-shop.webp" type="image/webp"><img src="assets/img/hero-shop.jpg" alt="" width="1200" height="1600" decoding="async"></picture>
+        </figure>
+        <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Oradea · magazin &amp; service GSM</p>
+          <h1 class="hero-title"><span class="ln"><span class="w">Calitate</span> <span class="w">premium,</span></span><span class="ln"><em class="gold"><span class="w">fără</span> <span class="w">compromisuri.</span></em></span></h1>
+          <p class="hero-lede">Telefoane noi și second-hand, testate în magazin, cu factură și garanție. Vii pe Strada Transilvaniei 35 sau îți trimitem coletul în toată țara.</p>
+          <div class="cta-row hero-cta">
+            <a class="btn btn-gold" href="#produse">Alege-ți telefonul</a>
             <a class="btn btn-ghost" href="#contact">Cum ajungi</a>
           </div>
+          <ul class="hero-proof">
+            <li><b>5,0</b><span>stele pe Google</span></li>
+            <li><b>12–24</b><span>luni garanție</span></li>
+            <li><b>0 lei</b><span>livrare prin curier</span></li>
+          </ul>
         </div>
+        <div class="hero-aux">
+        <a class="hero-offer" href="#produse" data-goto="0">
+          <span class="ho-k">Oferta săptămânii</span>
+          <span class="ho-t">Galaxy S25 Ultra</span>
+          <span class="ho-m">256GB · baterie 100% · 33 cicluri</span>
+          <span class="ho-p">3.600 <small>lei</small></span>
+          <span class="ho-a" aria-hidden="true">→</span>
+        </a>
+        <div class="hero-cue" aria-hidden="true"><span>Derulează</span><i></i></div>
         </div>
-        <p class="cue"><span>Derulează</span><i aria-hidden="true"></i><span>intri în vitrină</span></p>
-        <p class="phase">Intri în vitrină</p>
-        <div class="callouts" id="callouts">
-          <p class="call"><b>256GB</b><span>stocare</span></p>
-          <p class="call"><b>100%</b><span>baterie</span></p>
-          <p class="call"><b>33</b><span>cicluri</span></p>
-        </div>
-        <div class="rail" aria-hidden="true"><span></span></div>
+        <p class="hero-caption" aria-hidden="true"><span class="hc-k">Pe ecran, acum</span><span class="hc-t">Ora exactă în Oradea.</span><span class="hc-s"><i class="live"></i><span data-status>Luni–vineri 10:00–18:00</span></span></p>
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
         <span>Testate în magazin</span><span>Factură și garanție</span><span>Rate cu buletinul</span><span>Buy-back pe loc</span><span>Livrare gratuită prin curier</span><span>YOXO în magazin</span><span>Strada Transilvaniei 35</span>
         <span>Testate în magazin</span><span>Factură și garanție</span><span>Rate cu buletinul</span><span>Buy-back pe loc</span><span>Livrare gratuită prin curier</span><span>YOXO în magazin</span><span>Strada Transilvaniei 35</span>
       </div>
     </div>
 
-    <section class="sec" id="oferta">
-      <div class="wrap offer">
-        <div class="offer-photo reveal">
-          <span class="offer-flag">Oferta săptămânii</span>
-          <picture><source srcset="assets/img/hero-shop.avif" type="image/avif"><source srcset="assets/img/hero-shop.webp" type="image/webp"><img src="assets/img/hero-shop.jpg" alt="Samsung Galaxy S25 Ultra, negru, pe tejghea în magazinul MFI SmartZone" width="1200" height="1600" loading="lazy" decoding="async"></picture>
+    <section class="vitrina" id="produse" aria-labelledby="vitrina-title">
+      <div class="wrap sec-head rv">
+        <p class="kicker">Vitrina · stoc actual</p>
+        <h2 id="vitrina-title" class="split">Rotește vitrina. <em class="gold">Alege-ți telefonul.</em></h2>
+        <p>Selecție din ce e pe tejghea. Prețurile sunt finale. Stocul se schimbă des, așa că îl confirmăm pe WhatsApp înainte de factură. În magazin sunt și ceasuri, tablete și console.</p>
+      </div>
+
+      <div class="wheel-stage" id="wheel-stage">
+        <div class="wheel-glow" aria-hidden="true"></div>
+        <div class="wheel" id="wheel">
+          <svg class="dial" id="dial" aria-hidden="true"></svg>
+          <span class="needle" aria-hidden="true"></span>
+          <span class="tether" aria-hidden="true"></span>
+          <ol class="wheel-items" id="wheel-items" aria-label="Telefoane din vitrină">
+            <li class="wi" data-brand="Samsung" data-model="Galaxy S25 Ultra" data-color="Black" data-cond="used" data-badge="Oferta săptămânii" data-price="3600" data-storage="256GB" data-ram="12GB" data-battery="100" data-cycles="33" data-warranty="12" data-glow="#8b95a6" data-code="MFI-S25U-256-BLK" data-wa="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20Samsung%20Galaxy%20S25%20Ultra%20(256GB)%20la%203.600%20lei.%20Mai%20este%20pe%20stoc%3F">
+              <figure class="wi-card"><picture><source srcset="assets/img/p-s25-ultra.avif" type="image/avif"><source srcset="assets/img/p-s25-ultra.webp" type="image/webp"><img src="assets/img/p-s25-ultra.jpg" alt="Samsung Galaxy S25 Ultra negru pe suport, în magazin" width="900" height="1200" decoding="async"></picture></figure>
+              <div class="wi-info">
+                <p class="wi-badge">Oferta săptămânii · second-hand</p>
+                <h3>Samsung Galaxy S25 Ultra Black</h3>
+                <p class="wi-spec">256GB · 12GB RAM · baterie 100% · 33 cicluri · garanție 12 luni</p>
+                <p class="wi-price">3.600 lei</p>
+                <a href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20Samsung%20Galaxy%20S25%20Ultra%20(256GB)%20la%203.600%20lei.%20Mai%20este%20pe%20stoc%3F" target="_blank" rel="noopener">Rezervă pe WhatsApp</a>
+              </div>
+            </li>
+            <li class="wi" data-brand="Apple" data-model="iPhone 17 Pro Max" data-color="Cosmic Orange" data-cond="new" data-badge="Nou · sigilat" data-price="6500" data-storage="256GB" data-warranty="24" data-glow="#e57a3c" data-wa="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20iPhone%2017%20Pro%20Max%20Cosmic%20Orange%20256GB%20la%206.500%20lei.%20Mai%20este%20pe%20stoc%3F">
+              <figure class="wi-card"><picture><source srcset="assets/img/p-17pm-orange.avif" type="image/avif"><source srcset="assets/img/p-17pm-orange.webp" type="image/webp"><img src="assets/img/p-17pm-orange.jpg" alt="Cutia iPhone 17 Pro Max Cosmic Orange pe tejghea" width="900" height="1200" decoding="async"></picture></figure>
+              <div class="wi-info">
+                <p class="wi-badge">Nou · sigilat</p>
+                <h3>iPhone 17 Pro Max Cosmic Orange</h3>
+                <p class="wi-spec">256GB · garanție 24 luni</p>
+                <p class="wi-price">6.500 lei</p>
+                <a href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20iPhone%2017%20Pro%20Max%20Cosmic%20Orange%20256GB%20la%206.500%20lei.%20Mai%20este%20pe%20stoc%3F" target="_blank" rel="noopener">Rezervă pe WhatsApp</a>
+              </div>
+            </li>
+            <li class="wi" data-brand="Samsung" data-model="Galaxy S26 Ultra" data-color="Cobalt Violet" data-cond="new" data-badge="Nou · sigilat" data-price="4900" data-storage="256GB" data-ram="12GB" data-warranty="24" data-glow="#7b64e2" data-wa="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20Samsung%20Galaxy%20S26%20Ultra%20Cobalt%20Violet%20256GB%20la%204.900%20lei.%20Mai%20este%20pe%20stoc%3F">
+              <figure class="wi-card"><picture><source srcset="assets/img/p-s26-violet.avif" type="image/avif"><source srcset="assets/img/p-s26-violet.webp" type="image/webp"><img src="assets/img/p-s26-violet.jpg" alt="Cutii Galaxy S26 Ultra pe tejgheaua magazinului" width="900" height="1200" decoding="async"></picture></figure>
+              <div class="wi-info">
+                <p class="wi-badge">Nou · sigilat</p>
+                <h3>Samsung Galaxy S26 Ultra Cobalt Violet</h3>
+                <p class="wi-spec">256GB · 12GB RAM · garanție 24 luni</p>
+                <p class="wi-price">4.900 lei</p>
+                <a href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20Samsung%20Galaxy%20S26%20Ultra%20Cobalt%20Violet%20256GB%20la%204.900%20lei.%20Mai%20este%20pe%20stoc%3F" target="_blank" rel="noopener">Rezervă pe WhatsApp</a>
+              </div>
+            </li>
+            <li class="wi" data-brand="Apple" data-model="iPhone 17 Pro" data-color="Deep Blue" data-cond="used" data-badge="Second-hand" data-price="4850" data-storage="256GB" data-sim="fizic" data-battery="95" data-cycles="294" data-warranty="12" data-glow="#4466b3" data-wa="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20iPhone%2017%20Pro%20Deep%20Blue%20256GB%20la%204.850%20lei.%20Mai%20este%20pe%20stoc%3F">
+              <figure class="wi-card"><picture><source srcset="assets/img/p-17pro-blue.avif" type="image/avif"><source srcset="assets/img/p-17pro-blue.webp" type="image/webp"><img src="assets/img/p-17pro-blue.jpg" alt="iPhone 17 Pro Deep Blue pe suport, în magazin" width="900" height="1200" decoding="async"></picture></figure>
+              <div class="wi-info">
+                <p class="wi-badge">Second-hand</p>
+                <h3>iPhone 17 Pro Deep Blue</h3>
+                <p class="wi-spec">256GB · SIM fizic · baterie 95% · 294 cicluri · garanție 12 luni</p>
+                <p class="wi-price">4.850 lei</p>
+                <a href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20iPhone%2017%20Pro%20Deep%20Blue%20256GB%20la%204.850%20lei.%20Mai%20este%20pe%20stoc%3F" target="_blank" rel="noopener">Rezervă pe WhatsApp</a>
+              </div>
+            </li>
+            <li class="wi" data-brand="Samsung" data-model="Galaxy S26 Ultra" data-color="White" data-cond="new" data-badge="Nou" data-price="5550" data-storage="512GB" data-ram="12GB" data-warranty="12" data-glow="#e7e1d4" data-wa="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20Samsung%20Galaxy%20S26%20Ultra%20White%20512GB%20la%205.550%20lei.%20Mai%20este%20pe%20stoc%3F">
+              <figure class="wi-card"><picture><source srcset="assets/img/p-s26-white.avif" type="image/avif"><source srcset="assets/img/p-s26-white.webp" type="image/webp"><img src="assets/img/p-s26-white.jpg" alt="Samsung Galaxy S26 Ultra White" width="900" height="1200" decoding="async"></picture></figure>
+              <div class="wi-info">
+                <p class="wi-badge">Nou</p>
+                <h3>Samsung Galaxy S26 Ultra White</h3>
+                <p class="wi-spec">512GB · 12GB RAM · garanție 12 luni</p>
+                <p class="wi-price">5.550 lei</p>
+                <a href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20Samsung%20Galaxy%20S26%20Ultra%20White%20512GB%20la%205.550%20lei.%20Mai%20este%20pe%20stoc%3F" target="_blank" rel="noopener">Rezervă pe WhatsApp</a>
+              </div>
+            </li>
+            <li class="wi" data-brand="Apple" data-model="iPhone 17" data-color="Black" data-cond="used" data-badge="Second-hand" data-price="4300" data-storage="256GB" data-battery="100" data-cycles="57" data-warranty="12" data-glow="#737988" data-wa="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20iPhone%2017%20Black%20256GB%20la%204.300%20lei.%20Mai%20este%20pe%20stoc%3F">
+              <figure class="wi-card"><picture><source srcset="assets/img/p-17-black.avif" type="image/avif"><source srcset="assets/img/p-17-black.webp" type="image/webp"><img src="assets/img/p-17-black.jpg" alt="iPhone 17 negru pe tejghea, în magazin" width="900" height="1200" decoding="async"></picture></figure>
+              <div class="wi-info">
+                <p class="wi-badge">Second-hand</p>
+                <h3>iPhone 17 Black</h3>
+                <p class="wi-spec">256GB · baterie 100% · 57 cicluri · garanție 12 luni</p>
+                <p class="wi-price">4.300 lei</p>
+                <a href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20iPhone%2017%20Black%20256GB%20la%204.300%20lei.%20Mai%20este%20pe%20stoc%3F" target="_blank" rel="noopener">Rezervă pe WhatsApp</a>
+              </div>
+            </li>
+            <li class="wi" data-brand="Apple" data-model="iPhone 16 Pro Max" data-color="Desert Titanium" data-cond="used" data-badge="Second-hand" data-price="3850" data-storage="256GB" data-battery="87" data-cycles="668" data-warranty="12" data-glow="#cf9f72" data-wa="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20iPhone%2016%20Pro%20Max%20Desert%20Titanium%20256GB%20la%203.850%20lei.%20Mai%20este%20pe%20stoc%3F">
+              <figure class="wi-card"><picture><source srcset="assets/img/p-16pm-desert.avif" type="image/avif"><source srcset="assets/img/p-16pm-desert.webp" type="image/webp"><img src="assets/img/p-16pm-desert.jpg" alt="iPhone 16 Pro Max Desert Titanium lângă cutie, în magazin" width="900" height="1200" decoding="async"></picture></figure>
+              <div class="wi-info">
+                <p class="wi-badge">Second-hand</p>
+                <h3>iPhone 16 Pro Max Desert Titanium</h3>
+                <p class="wi-spec">256GB · baterie 87% · 668 cicluri · garanție 12 luni</p>
+                <p class="wi-price">3.850 lei</p>
+                <a href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20iPhone%2016%20Pro%20Max%20Desert%20Titanium%20256GB%20la%203.850%20lei.%20Mai%20este%20pe%20stoc%3F" target="_blank" rel="noopener">Rezervă pe WhatsApp</a>
+              </div>
+            </li>
+            <li class="wi" data-brand="Samsung" data-model="Galaxy S25" data-color="Blue" data-cond="used" data-badge="Second-hand" data-price="2350" data-storage="128GB" data-ram="12GB" data-battery="100" data-cycles="70" data-warranty="12" data-glow="#7fa1da" data-wa="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20Samsung%20Galaxy%20S25%20Blue%20128GB%20la%202.350%20lei.%20Mai%20este%20pe%20stoc%3F">
+              <figure class="wi-card"><picture><source srcset="assets/img/p-s25-blue.avif" type="image/avif"><source srcset="assets/img/p-s25-blue.webp" type="image/webp"><img src="assets/img/p-s25-blue.jpg" alt="Samsung Galaxy S25 Blue" width="900" height="1200" decoding="async"></picture></figure>
+              <div class="wi-info">
+                <p class="wi-badge">Second-hand</p>
+                <h3>Samsung Galaxy S25 Blue</h3>
+                <p class="wi-spec">128GB · 12GB RAM · baterie 100% · 70 cicluri · garanție 12 luni</p>
+                <p class="wi-price">2.350 lei</p>
+                <a href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20Samsung%20Galaxy%20S25%20Blue%20128GB%20la%202.350%20lei.%20Mai%20este%20pe%20stoc%3F" target="_blank" rel="noopener">Rezervă pe WhatsApp</a>
+              </div>
+            </li>
+            <li class="wi" data-brand="Apple" data-model="iPhone 14 Pro" data-color="White" data-cond="used" data-badge="Second-hand" data-price="2100" data-storage="128GB" data-battery="93" data-warranty="12" data-glow="#e9e3d9" data-wa="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20iPhone%2014%20Pro%20White%20128GB%20la%202.100%20lei.%20Mai%20este%20pe%20stoc%3F">
+              <figure class="wi-card"><picture><source srcset="assets/img/p-14pro-white.avif" type="image/avif"><source srcset="assets/img/p-14pro-white.webp" type="image/webp"><img src="assets/img/p-14pro-white.jpg" alt="iPhone 14 Pro White" width="900" height="1200" decoding="async"></picture></figure>
+              <div class="wi-info">
+                <p class="wi-badge">Second-hand</p>
+                <h3>iPhone 14 Pro White</h3>
+                <p class="wi-spec">128GB · baterie 93% · garanție 12 luni</p>
+                <p class="wi-price">2.100 lei</p>
+                <a href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20iPhone%2014%20Pro%20White%20128GB%20la%202.100%20lei.%20Mai%20este%20pe%20stoc%3F" target="_blank" rel="noopener">Rezervă pe WhatsApp</a>
+              </div>
+            </li>
+          </ol>
         </div>
-        <div class="reveal">
-          <p class="kicker">În stoc acum</p>
-          <h2>Samsung Galaxy <em>S25 Ultra</em></h2>
-          <p class="lede">Aproape ca nou: baterie la 100% și doar 33 de cicluri. Testat integral în magazin, cu factură și garanție de 12 luni.</p>
-          <p class="price">3.600 <small>lei</small></p>
-          <ul class="specs">
-            <li><span>Stocare</span><b>256GB</b></li>
-            <li><span>RAM</span><b>12GB</b></li>
-            <li><span>Baterie</span><b>100%</b></li>
-            <li><span>Cicluri</span><b>33</b></li>
-            <li><span>Culoare</span><b>Black</b></li>
-            <li><span>Garanție</span><b>12 luni</b></li>
-          </ul>
-          <div class="cta-row">
-            <a class="btn btn-lime" href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20Samsung%20Galaxy%20S25%20Ultra%20(256GB)%20la%203.600%20lei.%20Mai%20este%20pe%20stoc%3F" target="_blank" rel="noopener">Rezervă-l pe WhatsApp</a>
-            <a class="btn btn-line" href="tel:+40725822522">Sună</a>
+
+        <aside class="specs" id="specs" hidden>
+          <div class="sp-top">
+            <span class="sp-idx"><b class="sp-n">01</b><i>/</i><span class="sp-total">09</span></span>
+            <span class="sp-badge"></span>
           </div>
-          <p class="fine">Preț final. Cod MFI-S25U-256-BLK. Stocul se confirmă înainte de factură. Rate și buy-back, în magazin.</p>
+          <div class="sp-live" aria-live="polite" aria-atomic="true">
+            <p class="sp-brand"></p>
+            <h3 class="sp-title"><span class="sp-model"></span> <em class="sp-color"></em></h3>
+            <div class="sp-price"><span class="odo" aria-hidden="true"></span><span class="sr sp-price-sr"></span><small>lei</small><span class="sp-final">preț final</span></div>
+          </div>
+          <div class="sp-body">
+            <div class="sp-gauge" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><circle class="g-track" cx="60" cy="60" r="52"/><circle class="g-arc" cx="60" cy="60" r="52" pathLength="100"/></svg>
+              <div class="g-val"><b></b><span></span></div>
+            </div>
+            <dl class="sp-grid"></dl>
+          </div>
+          <div class="cta-row sp-cta">
+            <a class="btn btn-gold sp-wa" href="https://wa.me/40725822522" target="_blank" rel="noopener">Rezervă pe WhatsApp</a>
+            <a class="btn btn-ghost" href="tel:+40725822522">Sună</a>
+          </div>
+          <p class="sp-fine"></p>
+        </aside>
+
+        <div class="wheel-ui" hidden>
+          <div class="wnav">
+            <button class="wbtn" type="button" data-step="-1" aria-label="Telefonul anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+            <button class="wbtn" type="button" data-step="1" aria-label="Telefonul următor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          </div>
+          <button class="spin" type="button" id="spin"><span class="spin-ico" aria-hidden="true">✦</span><span>Surprinde-mă</span></button>
+          <label class="budget">
+            <span class="budget-k">Buget</span>
+            <output class="budget-v" id="budget-v" for="budget">orice buget</output>
+            <input type="range" id="budget" min="2000" max="7000" step="100" value="7000">
+          </label>
         </div>
+        <p class="wheel-hint" aria-hidden="true">Derulează sau trage de roată</p>
       </div>
     </section>
 
-    <section class="sec sec-tight" id="servicii">
+    <section class="sec" id="servicii">
       <div class="wrap">
-        <div class="sec-head reveal">
+        <div class="sec-head rv">
           <p class="kicker">Servicii</p>
-          <h2>Tot ce ține de telefon, <em>în același loc.</em></h2>
+          <h2 class="split">Tot ce ține de telefon, <em class="gold">în același loc.</em></h2>
           <p>De la modelul nou până la ecranul spart. Prețul îl spui înainte, nu la ridicare.</p>
         </div>
-        <div class="bento">
-          <a class="tile tall reveal" href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20Am%20nevoie%20de%20o%20repara%C8%9Bie.%20M%C4%83%20pute%C8%9Bi%20ajuta%20cu%20un%20pre%C8%9B%3F" target="_blank" rel="noopener">
-            <picture><source srcset="assets/img/promo-service.avif" type="image/avif"><source srcset="assets/img/promo-service.webp" type="image/webp"><img src="assets/img/promo-service.jpg" alt="Tehnician reparând o placă de telefon sub lampă" width="1400" height="788" loading="lazy" decoding="async"></picture>
-            <div>
-              <h3>Service GSM</h3>
-              <p>Ecran, baterie, hardware și software. Diagnostic în magazin, preț spus dinainte, garanție la reparație.</p>
-              <div class="go">Cere preț →</div>
-            </div>
-          </a>
-          <a class="tile reveal" href="#contact">
-            <picture><source srcset="assets/img/promo-rate.avif" type="image/avif"><source srcset="assets/img/promo-rate.webp" type="image/webp"><img src="assets/img/promo-rate.jpg" alt="Plată cu cardul, în lumină de seară" width="1400" height="788" loading="lazy" decoding="async"></picture>
-            <div>
-              <h3>Rate în magazin</h3>
-              <p>Prin UniCredit, cu buletinul. Aprobare pe loc. Dobândă anuală fixă 30%, fără asigurare, 12–36 de luni. Calculul final se face în magazin.</p>
-              <div class="go">Întreabă de rate →</div>
-            </div>
-          </a>
-          <a class="tile reveal" href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20Vreau%20o%20evaluare%20de%20buy-back%20pentru%20telefonul%20meu." target="_blank" rel="noopener">
-            <picture><source srcset="assets/img/promo-buyback.avif" type="image/avif"><source srcset="assets/img/promo-buyback.webp" type="image/webp"><img src="assets/img/promo-buyback.jpg" alt="Două telefoane flagship, auriu și titan" width="1400" height="788" loading="lazy" decoding="async"></picture>
-            <div>
-              <h3>Buy-back</h3>
-              <p>Telefonul vechi se evaluează pe loc, iar valoarea se scade din modelul nou. Transferul de date îl facem noi.</p>
-              <div class="go">Evaluează →</div>
-            </div>
-          </a>
-          <a class="tile wide reveal" href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20Caut%20un%20accesoriu%20pentru%20telefon." target="_blank" rel="noopener">
-            <picture><source srcset="assets/img/promo-accesorii.avif" type="image/avif"><source srcset="assets/img/promo-accesorii.webp" type="image/webp"><img src="assets/img/promo-accesorii.jpg" alt="Husă, căști și cablu pe marmură neagră" width="1400" height="788" loading="lazy" decoding="async"></picture>
-            <div>
-              <h3>Accesorii, prepay, plăți</h3>
-              <p>Huse, folii montate pe loc, încărcătoare, reîncărcări prepay și plăți rapide prin Kaseria. Spune-ne modelul, îți spunem ce e pe stoc.</p>
-              <div class="go">Scrie-ne modelul →</div>
-            </div>
-          </a>
-        </div>
-        <div class="svc-list">
-          <article>
+        <ol class="svc">
+          <li class="svc-row rv">
+            <a href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20Am%20nevoie%20de%20o%20repara%C8%9Bie.%20M%C4%83%20pute%C8%9Bi%20ajuta%20cu%20un%20pre%C8%9B%3F" target="_blank" rel="noopener">
+              <span class="svc-n">I</span>
+              <span class="svc-t">Service GSM</span>
+              <span class="svc-d">Ecran, baterie, hardware și software. Diagnostic în magazin, preț spus dinainte, garanție la reparație.</span>
+              <span class="svc-go">Cere preț <i aria-hidden="true">→</i></span>
+            </a>
+            <picture class="svc-img"><source srcset="assets/img/promo-service.avif" type="image/avif"><source srcset="assets/img/promo-service.webp" type="image/webp"><img src="assets/img/promo-service.jpg" alt="Tehnician reparând o placă de telefon sub lampă" width="1400" height="788" loading="lazy" decoding="async"></picture>
+          </li>
+          <li class="svc-row rv">
+            <a href="#contact">
+              <span class="svc-n">II</span>
+              <span class="svc-t">Rate în magazin</span>
+              <span class="svc-d">Prin UniCredit, cu buletinul. Aprobare pe loc. Dobândă anuală fixă 30%, fără asigurare, 12–36 de luni. Calculul final se face în magazin.</span>
+              <span class="svc-go">Întreabă de rate <i aria-hidden="true">→</i></span>
+            </a>
+            <picture class="svc-img"><source srcset="assets/img/promo-rate.avif" type="image/avif"><source srcset="assets/img/promo-rate.webp" type="image/webp"><img src="assets/img/promo-rate.jpg" alt="Plată cu cardul, în lumină de seară" width="1400" height="790" loading="lazy" decoding="async"></picture>
+          </li>
+          <li class="svc-row rv">
+            <a href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20Vreau%20o%20evaluare%20de%20buy-back%20pentru%20telefonul%20meu." target="_blank" rel="noopener">
+              <span class="svc-n">III</span>
+              <span class="svc-t">Buy-back</span>
+              <span class="svc-d">Telefonul vechi se evaluează pe loc, iar valoarea se scade din modelul nou. Transferul de date îl facem noi.</span>
+              <span class="svc-go">Evaluează <i aria-hidden="true">→</i></span>
+            </a>
+            <picture class="svc-img"><source srcset="assets/img/promo-buyback.avif" type="image/avif"><source srcset="assets/img/promo-buyback.webp" type="image/webp"><img src="assets/img/promo-buyback.jpg" alt="Două telefoane flagship, auriu și titan" width="1400" height="788" loading="lazy" decoding="async"></picture>
+          </li>
+          <li class="svc-row rv">
+            <a href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20Caut%20un%20accesoriu%20pentru%20telefon." target="_blank" rel="noopener">
+              <span class="svc-n">IV</span>
+              <span class="svc-t">Accesorii, prepay, plăți</span>
+              <span class="svc-d">Huse, folii montate pe loc, încărcătoare, reîncărcări prepay și plăți rapide prin Kaseria. Spune-ne modelul, îți spunem ce e pe stoc.</span>
+              <span class="svc-go">Scrie-ne modelul <i aria-hidden="true">→</i></span>
+            </a>
+            <picture class="svc-img"><source srcset="assets/img/promo-accesorii.avif" type="image/avif"><source srcset="assets/img/promo-accesorii.webp" type="image/webp"><img src="assets/img/promo-accesorii.jpg" alt="Husă, căști și cablu pe marmură neagră" width="1400" height="788" loading="lazy" decoding="async"></picture>
+          </li>
+        </ol>
+        <div class="svc-notes">
+          <article class="rv">
             <h3>Telefoane noi și second-hand</h3>
             <p>iPhone, Samsung și alte mărci. Starea, bateria și ciclurile sunt pe fișă. Urmele normale de utilizare nu sunt defecte.</p>
           </article>
-          <article>
+          <article class="rv">
             <h3>Transfer de date</h3>
             <p>Poze, contacte și aplicații mutate de pe telefonul vechi pe cel nou, în magazin.</p>
           </article>
         </div>
       </div>
+      <div class="svc-float" aria-hidden="true"><div class="svc-float-in"></div></div>
     </section>
 
-    <section class="sec" id="produse">
+    <section class="sec sec-dark" id="de-ce">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <p class="kicker">Stoc actual</p>
-          <h2>Câteva modele <em>din magazin.</em></h2>
-          <p>Selecție din ce e pe tejghea. Prețurile sunt finale. Confirmă disponibilitatea pe WhatsApp — stocul se schimbă des. În magazin sunt și ceasuri, tablete și console.</p>
-        </div>
-        <div class="filters" role="toolbar" aria-label="Filtrează produsele">
-          <button class="chip is-on" type="button" data-filter="all" aria-pressed="true">Toate</button>
-          <button class="chip" type="button" data-filter="iphone" aria-pressed="false">iPhone</button>
-          <button class="chip" type="button" data-filter="samsung" aria-pressed="false">Samsung</button>
-        </div>
-        <div class="grid hrail" id="hrail">
-          <article class="pcard reveal" data-cat="iphone">
-            <div class="ph"><picture><source srcset="assets/img/p-17pm-orange.avif" type="image/avif"><source srcset="assets/img/p-17pm-orange.webp" type="image/webp"><img src="assets/img/p-17pm-orange.jpg" alt="Cutia iPhone 17 Pro Max Cosmic Orange pe tejghea" width="900" height="1200" loading="lazy" decoding="async"></picture></div>
-            <div class="body">
-              <span class="badge">Nou · sigilat</span>
-              <h3>iPhone 17 Pro Max Cosmic Orange</h3>
-              <p class="spec">256GB · garanție 24 luni</p>
-              <div class="row"><p class="lei">6.500 <span>lei</span></p><a class="mini" href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20iPhone%2017%20Pro%20Max%20Cosmic%20Orange%20256GB%20la%206.500%20lei.%20Mai%20este%20pe%20stoc%3F" target="_blank" rel="noopener">WhatsApp</a></div>
-            </div>
-          </article>
-          <article class="pcard reveal" data-cat="samsung">
-            <div class="ph"><picture><source srcset="assets/img/p-s26-violet.avif" type="image/avif"><source srcset="assets/img/p-s26-violet.webp" type="image/webp"><img src="assets/img/p-s26-violet.jpg" alt="Cutii Galaxy S26 Ultra pe tejgheaua magazinului" width="900" height="1200" loading="lazy" decoding="async"></picture></div>
-            <div class="body">
-              <span class="badge">Nou · sigilat</span>
-              <h3>Samsung Galaxy S26 Ultra Cobalt Violet</h3>
-              <p class="spec">256GB · 12GB RAM · garanție 24 luni</p>
-              <div class="row"><p class="lei">4.900 <span>lei</span></p><a class="mini" href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20Samsung%20Galaxy%20S26%20Ultra%20Cobalt%20Violet%20256GB%20la%204.900%20lei.%20Mai%20este%20pe%20stoc%3F" target="_blank" rel="noopener">WhatsApp</a></div>
-            </div>
-          </article>
-          <article class="pcard reveal" data-cat="iphone">
-            <div class="ph"><picture><source srcset="assets/img/p-17pro-blue.avif" type="image/avif"><source srcset="assets/img/p-17pro-blue.webp" type="image/webp"><img src="assets/img/p-17pro-blue.jpg" alt="iPhone 17 Pro Deep Blue pe suport, în magazin" width="900" height="1200" loading="lazy" decoding="async"></picture></div>
-            <div class="body">
-              <span class="badge used">Second-hand</span>
-              <h3>iPhone 17 Pro Deep Blue</h3>
-              <p class="spec">256GB · SIM fizic · baterie 95% · 294 cicluri · garanție 12 luni</p>
-              <div class="row"><p class="lei">4.850 <span>lei</span></p><a class="mini" href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20iPhone%2017%20Pro%20Deep%20Blue%20256GB%20la%204.850%20lei.%20Mai%20este%20pe%20stoc%3F" target="_blank" rel="noopener">WhatsApp</a></div>
-            </div>
-          </article>
-          <article class="pcard reveal" data-cat="samsung">
-            <div class="ph"><picture><source srcset="assets/img/p-s26-white.avif" type="image/avif"><source srcset="assets/img/p-s26-white.webp" type="image/webp"><img src="assets/img/p-s26-white.jpg" alt="Samsung Galaxy S26 Ultra White" width="900" height="1200" loading="lazy" decoding="async"></picture></div>
-            <div class="body">
-              <span class="badge">Nou</span>
-              <h3>Samsung Galaxy S26 Ultra White</h3>
-              <p class="spec">512GB · 12GB RAM · garanție 12 luni</p>
-              <div class="row"><p class="lei">5.550 <span>lei</span></p><a class="mini" href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20Samsung%20Galaxy%20S26%20Ultra%20White%20512GB%20la%205.550%20lei.%20Mai%20este%20pe%20stoc%3F" target="_blank" rel="noopener">WhatsApp</a></div>
-            </div>
-          </article>
-          <article class="pcard reveal" data-cat="iphone">
-            <div class="ph"><picture><source srcset="assets/img/p-17-black.avif" type="image/avif"><source srcset="assets/img/p-17-black.webp" type="image/webp"><img src="assets/img/p-17-black.jpg" alt="iPhone 17 negru pe tejghea, în magazin" width="900" height="1200" loading="lazy" decoding="async"></picture></div>
-            <div class="body">
-              <span class="badge used">Second-hand</span>
-              <h3>iPhone 17 Black</h3>
-              <p class="spec">256GB · baterie 100% · 57 cicluri · garanție 12 luni</p>
-              <div class="row"><p class="lei">4.300 <span>lei</span></p><a class="mini" href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20iPhone%2017%20Black%20256GB%20la%204.300%20lei.%20Mai%20este%20pe%20stoc%3F" target="_blank" rel="noopener">WhatsApp</a></div>
-            </div>
-          </article>
-          <article class="pcard reveal" data-cat="iphone">
-            <div class="ph"><picture><source srcset="assets/img/p-16pm-desert.avif" type="image/avif"><source srcset="assets/img/p-16pm-desert.webp" type="image/webp"><img src="assets/img/p-16pm-desert.jpg" alt="iPhone 16 Pro Max Desert Titanium lângă cutie, în magazin" width="900" height="1200" loading="lazy" decoding="async"></picture></div>
-            <div class="body">
-              <span class="badge used">Second-hand</span>
-              <h3>iPhone 16 Pro Max Desert Titanium</h3>
-              <p class="spec">256GB · baterie 87% · 668 cicluri · garanție 12 luni</p>
-              <div class="row"><p class="lei">3.850 <span>lei</span></p><a class="mini" href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20iPhone%2016%20Pro%20Max%20Desert%20Titanium%20256GB%20la%203.850%20lei.%20Mai%20este%20pe%20stoc%3F" target="_blank" rel="noopener">WhatsApp</a></div>
-            </div>
-          </article>
-          <article class="pcard reveal" data-cat="samsung">
-            <div class="ph"><picture><source srcset="assets/img/p-s25-blue.avif" type="image/avif"><source srcset="assets/img/p-s25-blue.webp" type="image/webp"><img src="assets/img/p-s25-blue.jpg" alt="Samsung Galaxy S25 Blue" width="900" height="1200" loading="lazy" decoding="async"></picture></div>
-            <div class="body">
-              <span class="badge used">Second-hand</span>
-              <h3>Samsung Galaxy S25 Blue</h3>
-              <p class="spec">128GB · 12GB RAM · baterie 100% · 70 cicluri · garanție 12 luni</p>
-              <div class="row"><p class="lei">2.350 <span>lei</span></p><a class="mini" href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20Samsung%20Galaxy%20S25%20Blue%20128GB%20la%202.350%20lei.%20Mai%20este%20pe%20stoc%3F" target="_blank" rel="noopener">WhatsApp</a></div>
-            </div>
-          </article>
-          <article class="pcard reveal" data-cat="iphone">
-            <div class="ph"><picture><source srcset="assets/img/p-14pro-white.avif" type="image/avif"><source srcset="assets/img/p-14pro-white.webp" type="image/webp"><img src="assets/img/p-14pro-white.jpg" alt="iPhone 14 Pro White" width="900" height="1200" loading="lazy" decoding="async"></picture></div>
-            <div class="body">
-              <span class="badge used">Second-hand</span>
-              <h3>iPhone 14 Pro White</h3>
-              <p class="spec">128GB · baterie 93% · garanție 12 luni</p>
-              <div class="row"><p class="lei">2.100 <span>lei</span></p><a class="mini" href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20M%C4%83%20intereseaz%C4%83%20iPhone%2014%20Pro%20White%20128GB%20la%202.100%20lei.%20Mai%20este%20pe%20stoc%3F" target="_blank" rel="noopener">WhatsApp</a></div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec sec-tight" id="de-ce">
-      <div class="wrap">
-        <div class="sec-head reveal">
+        <div class="sec-head rv">
           <p class="kicker">De ce aici</p>
-          <h2>Magazinul în care <em>vezi telefonul</em> înainte să plătești.</h2>
+          <h2 class="split">Magazinul în care <em class="gold">vezi telefonul</em> înainte să plătești.</h2>
         </div>
         <div class="why">
-          <article class="reveal">
-            <div class="n">01</div>
+          <article class="rv">
+            <span class="why-n">I</span>
             <h3>Testat la noi</h3>
             <p>Fiecare telefon second-hand e verificat în magazin. Sănătatea bateriei și ciclurile de încărcare sunt trecute pe fișă, acolo unde le știm.</p>
           </article>
-          <article class="reveal">
-            <div class="n">02</div>
+          <article class="rv">
+            <span class="why-n">II</span>
             <h3>Factură și garanție</h3>
             <p>La fiecare produs primești factură și certificat. De regulă, second-hand 12 luni, produse noi 24 de luni — perioada exactă e cea de pe fișă.</p>
           </article>
-          <article class="reveal">
-            <div class="n">03</div>
+          <article class="rv">
+            <span class="why-n">III</span>
             <h3>Pleci cu el azi</h3>
             <p>În magazin: numerar, card sau rate cu actul de identitate. Buy-back-ul se scade pe loc din preț. Poți combina ratele cu diferența rămasă.</p>
           </article>
-          <article class="reveal">
-            <div class="n">04</div>
+          <article class="rv">
+            <span class="why-n">IV</span>
             <h3>Și dacă ești în alt oraș</h3>
             <p>Livrare gratuită prin curier, în toată țara, după plata prin transfer pe factura emisă. Plata ramburs la curier nu este acceptată.</p>
           </article>
         </div>
-        <div class="steps">
-          <article class="step reveal">
-            <b>01</b>
-            <h3>Alegi</h3>
-            <p>Vii în magazin sau ne scrii pe WhatsApp. Îți confirmăm stocul și starea telefonului.</p>
-          </article>
-          <article class="step reveal">
-            <b>02</b>
-            <h3>Plătești</h3>
-            <p>În magazin: numerar, card sau rate. Pentru livrare, plata se face prin transfer în contul de pe factură.</p>
-          </article>
-          <article class="step reveal">
-            <b>03</b>
-            <h3>Primești</h3>
-            <p>Din magazin pleci cu el în aceeași zi. Prin curier, coletul pleacă după confirmarea plății, cu factură și certificat.</p>
-          </article>
+
+        <div class="ritual" id="ritual">
+          <p class="kicker rv">Cum cumperi</p>
+          <div class="ritual-line" aria-hidden="true"><span></span></div>
+          <ol class="steps">
+            <li class="step rv">
+              <span class="step-dot" aria-hidden="true"></span>
+              <b>01</b>
+              <h3>Alegi</h3>
+              <p>Vii în magazin sau ne scrii pe WhatsApp. Îți confirmăm stocul și starea telefonului.</p>
+            </li>
+            <li class="step rv">
+              <span class="step-dot" aria-hidden="true"></span>
+              <b>02</b>
+              <h3>Plătești</h3>
+              <p>În magazin: numerar, card sau rate. Pentru livrare, plata se face prin transfer în contul de pe factură.</p>
+            </li>
+            <li class="step rv">
+              <span class="step-dot" aria-hidden="true"></span>
+              <b>03</b>
+              <h3>Primești</h3>
+              <p>Din magazin pleci cu el în aceeași zi. Prin curier, coletul pleacă după confirmarea plății, cu factură și certificat.</p>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
 
     <section class="sec" id="yoxo">
       <div class="wrap">
-        <div class="yoxo reveal">
-          <div>
+        <div class="yoxo rv">
+          <div class="yoxo-copy">
             <p class="kicker">Rețea Orange · activare în magazin</p>
-            <h2>1 lună <em>gratis</em> la YOXO.</h2>
+            <h2>1 lună <em class="gold">gratis</em> la YOXO.</h2>
             <p class="lede">Minute și SMS naționale nelimitate, roaming SEE inclus. Vii la noi și te ajutăm cu activarea. Codul de mai jos îți dă prima lună gratuită.</p>
-            <p class="code">HAIPEYOXO1184</p>
+            <div class="ticket">
+              <span class="ticket-k">Cod</span>
+              <code class="ticket-code">HAIPEYOXO1184</code>
+              <button class="ticket-copy" type="button" data-copy="HAIPEYOXO1184" hidden>Copiază</button>
+            </div>
             <div class="cta-row">
-              <a class="btn btn-lime" href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20Vreau%20oferta%20YOXO%20cu%201%20lun%C4%83%20gratuit%C4%83%2C%20cod%20HAIPEYOXO1184." target="_blank" rel="noopener">Activează pe WhatsApp</a>
+              <a class="btn btn-gold" href="https://wa.me/40725822522?text=Bun%C4%83%20ziua!%20Vreau%20oferta%20YOXO%20cu%201%20lun%C4%83%20gratuit%C4%83%2C%20cod%20HAIPEYOXO1184." target="_blank" rel="noopener">Activează pe WhatsApp</a>
             </div>
           </div>
           <div class="plans">
-            <div class="plan"><strong>5GB 4G+</strong><span>2,90 €</span><p class="fine">pe lună</p></div>
-            <div class="plan"><strong>Net nelimitat 5G</strong><span>4,90 €</span><p class="fine">lunile 2–3 la 1 €, cu reducerea de 80%</p></div>
-            <div class="plan"><strong>Super viteză 5G+</strong><span>9,90 €</span><p class="fine">pe lună</p></div>
+            <div class="plan"><strong>5GB 4G+</strong><span class="plan-p">2,90 €</span><p class="fine">pe lună</p></div>
+            <div class="plan plan-hi"><strong>Net nelimitat 5G</strong><span class="plan-p">4,90 €</span><p class="fine">lunile 2–3 la 1 €, cu reducerea de 80%</p></div>
+            <div class="plan"><strong>Super viteză 5G+</strong><span class="plan-p">9,90 €</span><p class="fine">pe lună</p></div>
           </div>
         </div>
       </div>
@@ -414,36 +456,33 @@
 
     <section class="sec" id="recenzii">
       <div class="wrap">
-        <div class="sec-head reveal">
+        <div class="score rv">
           <p class="kicker">Recenzii</p>
-          <h2>Ce spun <em>oamenii</em> care au trecut pe la noi.</h2>
-        </div>
-        <div class="scoreline reveal">
-          <div class="score"><span data-count="5">5,0</span></div>
-          <div>
-            <div class="stars" aria-label="5 din 5 stele">★★★★★</div>
-            <p class="lede">Notă afișată pe Google pentru MFI SmartZone, Strada Transilvaniei 35. Citatele de mai jos sunt recenzii publice, preluate integral.</p>
+          <div class="score-big"><span data-count="5">5,0</span></div>
+          <div class="score-meta">
+            <div class="stars" role="img" aria-label="5 din 5 stele"><i></i><i></i><i></i><i></i><i></i></div>
+            <p>Notă afișată pe Google pentru MFI SmartZone, Strada Transilvaniei 35. Citatele de mai jos sunt recenzii publice, preluate integral.</p>
+            <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=MFI+SmartZone+Strada+Transilvaniei+35+Oradea" target="_blank" rel="noopener">Vezi pe Google</a>
           </div>
-          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=MFI+SmartZone+Strada+Transilvaniei+35+Oradea" target="_blank" rel="noopener">Vezi pe Google</a>
         </div>
         <div class="quotes">
-          <blockquote class="quote feature reveal">
+          <blockquote class="quote quote-feature rv">
             <p>„Echipa este foarte profesionistă și amabilă, m-a ajutat să aleg un telefon second-hand în stare impecabilă și cu garanție 12 luni!! Telefoanele sunt verificate atent înainte de vânzare, iar procesul de cumpărare a fost rapid și transparent. Am apelat și la service pentru o problemă la baterie – mi-au rezolvat totul în aceeași zi și cu preț corect.”</p>
             <footer>Daria P. · recenzie publicată pe GhidGSM</footer>
           </blockquote>
-          <blockquote class="quote reveal">
+          <blockquote class="quote rv">
             <p>„Magazin excelent! Găsești telefoane de calitate, protecții și carcase pentru orice model. Personalul este foarte amabil și te ajută să alegi exact ce ai nevoie. Recomand cu încredere!”</p>
             <footer>Delia J. · recenzie publică</footer>
           </blockquote>
-          <blockquote class="quote reveal">
+          <blockquote class="quote rv">
             <p>„Recomand!! Firma foarte serioasa si produse de top! Cu siguranță o sa mai cumpăr de la voi!!”</p>
             <footer>Ciprian H. · recenzie publică</footer>
           </blockquote>
-          <blockquote class="quote reveal">
+          <blockquote class="quote rv">
             <p>„Telefoane super, servicii post garantie excelente”</p>
             <footer>Drutu R. · recenzie publică</footer>
           </blockquote>
-          <blockquote class="quote reveal">
+          <blockquote class="quote rv">
             <p>„Seriozitate maxima .mulțumim mult”</p>
             <footer>Fodor D. · recenzie publicată pe GhidGSM</footer>
           </blockquote>
@@ -452,31 +491,31 @@
     </section>
 
     <section class="sec" id="intrebari">
-      <div class="wrap">
-        <div class="sec-head reveal">
+      <div class="wrap faq-wrap">
+        <div class="sec-head rv">
           <p class="kicker">Întrebări</p>
-          <h2>Bine de știut <em>înainte să cumperi.</em></h2>
+          <h2 class="split">Bine de știut <em class="gold">înainte să cumperi.</em></h2>
         </div>
         <div class="faq">
-          <details class="reveal" open>
+          <details class="rv" open>
             <summary>Ce garanție au telefoanele?</summary>
-            <p>De regulă, telefoanele second-hand au garanție de 12 luni, iar produsele noi de 24 de luni. Perioada exactă este cea de pe fișa fiecărui produs. Primești factură și certificat de garanție. Garanția acoperă defectele de funcționare în condiții normale de utilizare. Nu acoperă loviturile, ecranul spart, contactul cu lichide, intervențiile neautorizate sau uzura normală a bateriei.</p>
+            <div class="faq-a"><p>De regulă, telefoanele second-hand au garanție de 12 luni, iar produsele noi de 24 de luni. Perioada exactă este cea de pe fișa fiecărui produs. Primești factură și certificat de garanție. Garanția acoperă defectele de funcționare în condiții normale de utilizare. Nu acoperă loviturile, ecranul spart, contactul cu lichide, intervențiile neautorizate sau uzura normală a bateriei.</p></div>
           </details>
-          <details class="reveal">
+          <details class="rv">
             <summary>Cum se face livrarea?</summary>
-            <p>Expediem gratuit prin curier, în toată țara, după confirmarea plății prin transfer. În colet sunt telefonul, factura și certificatul de garanție. Termenul ți-l spunem la confirmarea comenzii. La primire, verifică coletul și anunță-ne imediat dacă ceva nu corespunde.</p>
+            <div class="faq-a"><p>Expediem gratuit prin curier, în toată țara, după confirmarea plății prin transfer. În colet sunt telefonul, factura și certificatul de garanție. Termenul ți-l spunem la confirmarea comenzii. La primire, verifică coletul și anunță-ne imediat dacă ceva nu corespunde.</p></div>
           </details>
-          <details class="reveal">
+          <details class="rv">
             <summary>Cum pot plăti?</summary>
-            <p>În magazin: numerar, card sau rate. Pentru livrare emitem factura, iar plata se face prin transfer bancar în contul indicat pe factură. Plata ramburs la curier nu este acceptată. Site-ul nu are coș și nu se plătește online cu cardul.</p>
+            <div class="faq-a"><p>În magazin: numerar, card sau rate. Pentru livrare emitem factura, iar plata se face prin transfer bancar în contul indicat pe factură. Plata ramburs la curier nu este acceptată. Site-ul nu are coș și nu se plătește online cu cardul.</p></div>
           </details>
-          <details class="reveal">
+          <details class="rv">
             <summary>Cum cumpăr în rate?</summary>
-            <p>Vii în magazin cu actul de identitate. Aprobarea se face pe loc, prin UniCredit, și pleci cu telefonul în aceeași zi, cu factură și garanție. Poți combina ratele cu buy-back: preluăm telefonul vechi și finanțezi diferența. Dobânda anuală fixă comunicată de magazin este 30%, fără asigurare, pe 12–36 de luni. Calculul final și aprobarea se fac în magazin.</p>
+            <div class="faq-a"><p>Vii în magazin cu actul de identitate. Aprobarea se face pe loc, prin UniCredit, și pleci cu telefonul în aceeași zi, cu factură și garanție. Poți combina ratele cu buy-back: preluăm telefonul vechi și finanțezi diferența. Dobânda anuală fixă comunicată de magazin este 30%, fără asigurare, pe 12–36 de luni. Calculul final și aprobarea se fac în magazin.</p></div>
           </details>
-          <details class="reveal">
+          <details class="rv">
             <summary>Cum funcționează buy-back-ul?</summary>
-            <p>Aduci telefonul vechi, îl testăm și îl evaluăm pe loc. Valoarea se scade din prețul modelului nou. Diferența o plătești numerar, cu cardul sau în rate. Transferul de date pe telefonul nou îl facem noi. Pentru o estimare înainte să vii, scrie-ne pe WhatsApp modelul, starea și bateria.</p>
+            <div class="faq-a"><p>Aduci telefonul vechi, îl testăm și îl evaluăm pe loc. Valoarea se scade din prețul modelului nou. Diferența o plătești numerar, cu cardul sau în rate. Transferul de date pe telefonul nou îl facem noi. Pentru o estimare înainte să vii, scrie-ne pe WhatsApp modelul, starea și bateria.</p></div>
           </details>
         </div>
       </div>
@@ -484,14 +523,14 @@
 
     <section class="sec" id="contact">
       <div class="wrap">
-        <div class="sec-head reveal">
+        <div class="sec-head rv">
           <p class="kicker">Magazin</p>
-          <h2>Treci pe la noi <em>în Oradea.</em></h2>
+          <h2 class="split">Treci pe la noi <em class="gold">în Oradea.</em></h2>
           <p>Strada Transilvaniei 35. Sună sau scrie pe WhatsApp pentru stoc, prețuri și reparații.</p>
         </div>
         <div class="visit">
-          <div class="panel reveal">
-            <h3>Date de contact</h3>
+          <div class="panel rv">
+            <p class="visit-status"><i class="live" aria-hidden="true"></i><span data-status>Luni–vineri 10:00–18:00</span></p>
             <dl class="dl">
               <div>
                 <dt>Adresă</dt>
@@ -509,18 +548,18 @@
             <h3 class="hours-title">Program</h3>
             <table class="hours">
               <tbody>
-                <tr><td>Luni – vineri</td><td>10:00 – 18:00</td></tr>
-                <tr><td>Sâmbătă</td><td>10:00 – 14:00</td></tr>
-                <tr><td>Duminică</td><td>Închis</td></tr>
+                <tr data-days="1 2 3 4 5"><td>Luni – vineri</td><td>10:00 – 18:00</td></tr>
+                <tr data-days="6"><td>Sâmbătă</td><td>10:00 – 14:00</td></tr>
+                <tr data-days="0"><td>Duminică</td><td>Închis</td></tr>
               </tbody>
             </table>
             <p class="note">Program de sărbători: 24 și 31 decembrie 10:00–16:00. 25–26 decembrie și 1–2 ianuarie, închis.</p>
             <div class="cta-row">
-              <a class="btn btn-lime" href="https://wa.me/40725822522" target="_blank" rel="noopener">WhatsApp</a>
-              <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=MFI+SmartZone+Strada+Transilvaniei+35+Oradea" target="_blank" rel="noopener">Indicații</a>
+              <a class="btn btn-gold" href="https://wa.me/40725822522" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=MFI+SmartZone+Strada+Transilvaniei+35+Oradea" target="_blank" rel="noopener">Indicații</a>
             </div>
           </div>
-          <div class="map reveal" data-lenis-prevent>
+          <div class="map rv" data-lenis-prevent>
             <iframe title="Harta MFI SmartZone, Strada Transilvaniei 35, Oradea" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=21.908%2C47.0755%2C21.934%2C47.0855&amp;layer=mapnik&amp;marker=47.080469%2C21.921174"></iframe>
           </div>
         </div>
@@ -531,7 +570,7 @@
   <footer class="footer">
     <div class="wrap footer-grid">
       <div>
-        <strong>MFI SmartZone</strong>
+        <img class="footer-logo" src="assets/img/logo.png" alt="MFI SmartZone" width="1197" height="444" loading="lazy">
         <p>Telefoane noi și second-hand testate, service GSM, buy-back și vânzare în rate, cu factură și garanție.</p>
         <p class="legal-mini">MFI GSM STORE S.R.L.<br>Sediu: Str. Transilvaniei nr. 35, bl. AN59, Oradea, jud. Bihor, 410396<br>CUI RO52590583 · J2025074005009 (J5/74005/2025)<br>Capital social: 500 lei</p>
       </div>
@@ -554,19 +593,21 @@
         </ul>
       </div>
     </div>
-    <div class="wrap">
+    <p class="footer-word" aria-hidden="true">SmartZone</p>
+    <div class="wrap footer-base">
       <p class="legal-mini">© MFI GSM STORE S.R.L. Prețurile afișate sunt finale. 0725 822 522 · mfismartzone@gmail.com</p>
       <p class="ox">Un site oxhub</p>
     </div>
   </footer>
 
   <a class="wa-float" href="https://wa.me/40725822522" target="_blank" rel="noopener" aria-label="Scrie pe WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="#04140b"><path d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.4a10 10 0 0 0 4.65 1.14h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 14.04c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.81-.11-.41-.14-.95-.31-1.63-.61-2.87-1.24-4.74-4.12-4.88-4.31-.14-.19-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.24-.27.64-.4 1.02-.4.12 0 .23 0 .33.01.3.01.44.03.64.5.24.58.82 2 .89 2.15.07.14.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.29.36-.41.48-.14.13-.28.28-.12.54.16.27.72 1.18 1.54 1.91 1.06.95 1.95 1.24 2.22 1.38.27.14.43.12.59-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.1 1.54.73 1.8.86.27.13.44.2.51.31.06.11.06.64-.18 1.32z"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.4a10 10 0 0 0 4.65 1.14h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 14.04c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.81-.11-.41-.14-.95-.31-1.63-.61-2.87-1.24-4.74-4.12-4.88-4.31-.14-.19-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.24-.27.64-.4 1.02-.4.12 0 .23 0 .33.01.3.01.44.03.64.5.24.58.82 2 .89 2.15.07.14.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.29.36-.41.48-.14.13-.28.28-.12.54.16.27.72 1.18 1.54 1.91 1.06.95 1.95 1.24 2.22 1.38.27.14.43.12.59-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.1 1.54.73 1.8.86.27.13.44.2.51.31.06.11.06.64-.18 1.32z"/></svg>
   </a>
   <div class="dock">
-    <a class="btn btn-line" href="tel:+40725822522">Sună</a>
-    <a class="btn btn-lime" href="https://wa.me/40725822522">WhatsApp</a>
+    <a class="btn btn-ghost" href="tel:+40725822522">Sună</a>
+    <a class="btn btn-gold" href="https://wa.me/40725822522" target="_blank" rel="noopener">WhatsApp</a>
   </div>
+  <div class="wcursor" aria-hidden="true"><span>Trage</span></div>
 
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
